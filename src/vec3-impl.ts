@@ -768,7 +768,7 @@ function transformQuat<T extends Vec3Arg = VecType>(v: Vec3Arg, q: QuatArg, dst?
  * @param dst - vector to hold result. If not passed a new one is created.
  * @returns The translation component of m.
  */
-function getTranslation<T extends Vec3Arg = VecType>(m: Mat3Arg, dst?: T) {
+function getTranslation<T extends Vec3Arg = VecType>(m: Mat4Arg, dst?: T) {
     const newDst = (dst ?? new Ctor(3)) as T;
     newDst[0] = m[12];
     newDst[1] = m[13];
