@@ -1,4 +1,4 @@
-/* wgpu-matrix@3.4.2, license MIT */
+/* wgpu-matrix@3.4.3, license MIT */
 function wrapConstructor(OriginalConstructor, modifier) {
     return class extends OriginalConstructor {
         constructor(...args) {

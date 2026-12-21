@@ -286,7 +286,7 @@ vec3: {
     transformMat4Upper3x3: <T extends Vec3Arg = Float32Array<ArrayBufferLike>>(v: Vec3Arg, m: Mat4Arg, dst?: T | undefined) => T;
     transformMat3: <T extends Vec3Arg = Float32Array<ArrayBufferLike>>(v: Vec3Arg, m: Mat3Arg, dst?: T | undefined) => T;
     transformQuat: <T extends Vec3Arg = Float32Array<ArrayBufferLike>>(v: Vec3Arg, q: QuatArg, dst?: T | undefined) => T;
-    getTranslation: <T extends Vec3Arg = Float32Array<ArrayBufferLike>>(m: Mat3Arg, dst?: T | undefined) => T;
+    getTranslation: <T extends Vec3Arg = Float32Array<ArrayBufferLike>>(m: Mat4Arg, dst?: T | undefined) => T;
     getAxis: <T extends Vec3Arg = Float32Array<ArrayBufferLike>>(m: Mat4Arg, axis: number, dst?: T | undefined) => T;
     getScaling: <T extends Vec3Arg = Float32Array<ArrayBufferLike>>(m: Mat4Arg, dst?: T | undefined) => T;
     rotateX: <T extends Vec3Arg = Float32Array<ArrayBufferLike>>(a: Vec3Arg, b: Vec3Arg, rad: number, dst?: T | undefined) => T;
@@ -577,7 +577,7 @@ export declare const mat3d: {
     transformMat4Upper3x3: <T extends Vec3Arg = Float64Array<ArrayBufferLike>>(v: Vec3Arg, m: Mat4Arg, dst?: T | undefined) => T;
     transformMat3: <T extends Vec3Arg = Float64Array<ArrayBufferLike>>(v: Vec3Arg, m: Mat3Arg, dst?: T | undefined) => T;
     transformQuat: <T extends Vec3Arg = Float64Array<ArrayBufferLike>>(v: Vec3Arg, q: QuatArg, dst?: T | undefined) => T;
-    getTranslation: <T extends Vec3Arg = Float64Array<ArrayBufferLike>>(m: Mat3Arg, dst?: T | undefined) => T;
+    getTranslation: <T extends Vec3Arg = Float64Array<ArrayBufferLike>>(m: Mat4Arg, dst?: T | undefined) => T;
     getAxis: <T extends Vec3Arg = Float64Array<ArrayBufferLike>>(m: Mat4Arg, axis: number, dst?: T | undefined) => T;
     getScaling: <T extends Vec3Arg = Float64Array<ArrayBufferLike>>(m: Mat4Arg, dst?: T | undefined) => T;
     rotateX: <T extends Vec3Arg = Float64Array<ArrayBufferLike>>(a: Vec3Arg, b: Vec3Arg, rad: number, dst?: T | undefined) => T;
@@ -863,7 +863,7 @@ export declare const mat3n: {
     transformMat4Upper3x3: <T extends Vec3Arg = number[]>(v: Vec3Arg, m: Mat4Arg, dst?: T | undefined) => T;
     transformMat3: <T extends Vec3Arg = number[]>(v: Vec3Arg, m: Mat3Arg, dst?: T | undefined) => T;
     transformQuat: <T extends Vec3Arg = number[]>(v: Vec3Arg, q: QuatArg, dst?: T | undefined) => T;
-    getTranslation: <T extends Vec3Arg = number[]>(m: Mat3Arg, dst?: T | undefined) => T;
+    getTranslation: <T extends Vec3Arg = number[]>(m: Mat4Arg, dst?: T | undefined) => T;
     getAxis: <T extends Vec3Arg = number[]>(m: Mat4Arg, axis: number, dst?: T | undefined) => T;
     getScaling: <T extends Vec3Arg = number[]>(m: Mat4Arg, dst?: T | undefined) => T;
     rotateX: <T extends Vec3Arg = number[]>(a: Vec3Arg, b: Vec3Arg, rad: number, dst?: T | undefined) => T;

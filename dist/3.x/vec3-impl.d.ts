@@ -56,7 +56,7 @@ declare function getAPIImpl<VecType extends Vec3Arg = Float32Array>(Ctor: Vec3Ct
     transformMat4Upper3x3: <T extends Vec3Arg = VecType>(v: Vec3Arg, m: Mat4Arg, dst?: T) => T;
     transformMat3: <T extends Vec3Arg = VecType>(v: Vec3Arg, m: Mat3Arg, dst?: T) => T;
     transformQuat: <T extends Vec3Arg = VecType>(v: Vec3Arg, q: QuatArg, dst?: T) => T;
-    getTranslation: <T extends Vec3Arg = VecType>(m: Mat3Arg, dst?: T) => T;
+    getTranslation: <T extends Vec3Arg = VecType>(m: Mat4Arg, dst?: T) => T;
     getAxis: <T extends Vec3Arg = VecType>(m: Mat4Arg, axis: number, dst?: T) => T;
     getScaling: <T extends Vec3Arg = VecType>(m: Mat4Arg, dst?: T) => T;
     rotateX: <T extends Vec3Arg = VecType>(a: Vec3Arg, b: Vec3Arg, rad: number, dst?: T) => T;
