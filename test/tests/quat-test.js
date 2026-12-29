@@ -427,6 +427,24 @@ function check(quat, Type) {
       }
     });
 
+    it('should rotationTo the opposite direction', () => {
+      const tests = [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1],
+        [0.6, 0, -0.8],
+        [2 / 3, -1 / 3, 2 / 3],
+      ];
+      for (const v of tests) {
+        for (const from of [v, vec3.negate(v)]) {
+          const to = vec3.negate(from);
+          const q = quat.rotationTo(from, to);
+          assertEqualApproximately(quat.length(q), 1);
+          assertEqualApproximately(vec3.transformQuat(from, q), to);
+        }
+      }
+    });
+
     it('should sqlerp', () => {
       const a = quat.fromEuler(Math.PI / 2, 0, 0, 'xyz');
       const b = quat.fromEuler(0, Math.PI / 2, 0, 'xyz');

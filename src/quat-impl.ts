@@ -774,8 +774,8 @@ function identity<T extends QuatArg = QuatType>(dst?: T) {
 }
 
 const tempVec3 = vec3.create();
-const xUnitVec3 = vec3.create();
-const yUnitVec3 = vec3.create();
+const xUnitVec3 = vec3.create(1, 0, 0);
+const yUnitVec3 = vec3.create(0, 1, 0);
 
 /**
  * Computes a quaternion to represent the shortest rotation from one vector to another.
