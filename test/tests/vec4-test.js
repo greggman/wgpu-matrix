@@ -173,6 +173,20 @@ function check(vec4, Type) {
       }, expected, [1, 2, 3, 4], [2, 4, 6, 8]);
     });
 
+    it('should add a scalar', () => {
+      const expected = [1, 5, 4, -2];
+      testV4WithAndWithoutDest((a, newDst) => {
+        return vec4.addScalar(a, 2, newDst);
+      }, expected, [-1, 3, 2, -4]);
+    });
+
+    it('should subtract a scalar', () => {
+      const expected = [-3, 1, 0, -6];
+      testV4WithAndWithoutDest((a, newDst) => {
+        return vec4.subScalar(a, 2, newDst);
+      }, expected, [-1, 3, 2, -4]);
+    });
+
     it('should multiply by scalar', () => {
       const expected = [2, 4, 6, 8];
       testV4WithAndWithoutDest((a, newDst) => {

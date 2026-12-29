@@ -183,6 +183,20 @@ function check(vec3, Type) {
       }, expected, [1, 2, 3], [2, 4, 6]);
     });
 
+    it('should add a scalar', () => {
+      const expected = [1, 5, 4];
+      testV3WithAndWithoutDest((a, newDst) => {
+        return vec3.addScalar(a, 2, newDst);
+      }, expected, [-1, 3, 2]);
+    });
+
+    it('should subtract a scalar', () => {
+      const expected = [-3, 1, 0];
+      testV3WithAndWithoutDest((a, newDst) => {
+        return vec3.subScalar(a, 2, newDst);
+      }, expected, [-1, 3, 2]);
+    });
+
     it('should multiply by scalar', () => {
       const expected = [2, 4, 6];
       testV3WithAndWithoutDest((a, newDst) => {

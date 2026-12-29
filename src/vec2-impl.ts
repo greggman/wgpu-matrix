@@ -322,6 +322,38 @@ function min<T extends Vec2Arg = VecType>(a: Vec2Arg, b: Vec2Arg, dst?: T) {
 }
 
 /**
+ * Adds a scalar to each component of a vector.
+ * @param v - The vector.
+ * @param k - The scalar.
+ * @param dst - vector to hold result. If not passed in a new one is created.
+ * @returns The resulting vector.
+ */
+function addScalar<T extends Vec2Arg = VecType>(v: Vec2Arg, k: number, dst?: T) {
+  const newDst = (dst ?? new Ctor(2)) as T;
+
+  newDst[0] = v[0] + k;
+  newDst[1] = v[1] + k;
+
+  return newDst;
+}
+
+/**
+ * Subtracts a scalar from each component of a vector.
+ * @param v - The vector.
+ * @param k - The scalar.
+ * @param dst - vector to hold result. If not passed in a new one is created.
+ * @returns The resulting vector.
+ */
+function subScalar<T extends Vec2Arg = VecType>(v: Vec2Arg, k: number, dst?: T) {
+  const newDst = (dst ?? new Ctor(2)) as T;
+
+  newDst[0] = v[0] - k;
+  newDst[1] = v[1] - k;
+
+  return newDst;
+}
+
+/**
  * Multiplies a vector by a scalar.
  * @param v - The vector.
  * @param k - The scalar.
@@ -760,6 +792,8 @@ return {
   lerpV,
   max,
   min,
+  addScalar,
+  subScalar,
   mulScalar,
   scale,
   divScalar,
