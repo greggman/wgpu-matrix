@@ -128,7 +128,8 @@ function fromAxisAngle<T extends QuatArg = QuatType>(axis: Vec3Arg, angleInRadia
 function toAxisAngle<T extends Vec3Arg = QuatType>(q: QuatArg, dst?: T): { angle: number, axis: T } {
   const newDst = (dst ?? vec3.create(3)) as T;
 
-  const angle = Math.acos(q[3]) * 2;
+  // rounding can push w just past 1 or -1, where acos is NaN
+  const angle = Math.acos(Math.max(-1, Math.min(1, q[3]))) * 2;
   const s = Math.sin(angle * 0.5);
   if (s > utils.EPSILON) {
     newDst[0] = q[0] / s;
@@ -151,7 +152,8 @@ function toAxisAngle<T extends Vec3Arg = QuatType>(q: QuatArg, dst?: T): { angle
  */
 function angle(a: QuatArg, b: QuatArg) {
   const d = dot(a, b);
-  return Math.acos(2 * d * d - 1);
+  // rounding can push the cosine just past 1, where acos is NaN
+  return Math.acos(Math.min(1, 2 * d * d - 1));
 }
 
 /**

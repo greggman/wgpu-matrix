@@ -101,6 +101,14 @@ function check(vec3, Type) {
       }
     });
 
+    it('should compute angle of parallel and opposite vectors', () => {
+      for (const v of [[1, 1, 1], [1, 1, 2], [2, 3, 4]]) {
+        const a = vec3.create(...v);
+        assertEqual(vec3.angle(a, a), 0);
+        assertEqual(vec3.angle(a, vec3.negate(a)), Math.PI);
+      }
+    });
+
     it('should compute ceil', () => {
       const expected = [2, -1, 3];
       testV3WithAndWithoutDest((a, newDst) => {

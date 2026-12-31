@@ -307,6 +307,22 @@ function check(quat, Type) {
       }
     });
 
+    it('should compute angle between equal rotations', () => {
+      for (const degrees of [5, 10, 50]) {
+        const q = quat.fromEuler(utils.degToRad(degrees), 0, 0, 'xyz');
+        assertEqual(quat.angle(q, q), 0);
+        assertEqual(quat.angle(q, quat.mulScalar(q, -1)), 0);
+      }
+    });
+
+    it('should toAxisAngle when w is rounded past 1 or -1', () => {
+      const q = quat.fromEuler(utils.degToRad(50), 0, 0, 'xyz');
+      const identity = quat.multiply(q, quat.conjugate(q));
+      assertDeepEqualApproximately(quat.toAxisAngle(identity).axis, [1, 0, 0]);
+      assertEqual(quat.toAxisAngle(identity).angle, 0);
+      assertEqual(quat.toAxisAngle(quat.mulScalar(identity, -1)).angle, Math.PI * 2);
+    });
+
     it('should rotateX', () => {
       const tests = [
         { angle: 0, expected: [1, 2, 3, 4], },
