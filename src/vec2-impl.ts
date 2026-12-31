@@ -198,7 +198,8 @@ function angle(a: Vec2Arg, b: Vec2Arg): number {
   const mag2 = Math.sqrt(bx * bx + by * by);
   const mag = mag1 * mag2;
   const cosine = mag && dot(a, b) / mag;
-  return Math.acos(cosine);
+  // rounding can push cosine just past 1 or -1, where acos is NaN
+  return Math.acos(Math.max(-1, Math.min(1, cosine)));
 }
 
 /**
